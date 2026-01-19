@@ -1,16 +1,27 @@
-# flutter_balipetpal
-
-A new Flutter project.
-
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+lib/
+├── core/                   # Code yang dipakai ulang (Base classes, error handling, utils)
+│   ├── error/              # Failure classes
+│   ├── usecases/           # Base UseCase interface
+│   ├── utils/              # Constants, DateFormatter
+│   └── network/            # Network checker
+├── features/               # Fitur dipisah per modul
+│   ├── auth/
+│   ├── home/
+│   ├── booking/
+│   │   ├── data/
+│   │   │   ├── datasources/   # RemoteDataSource (Firebase call), LocalDataSource
+│   │   │   ├── models/        # BookingModel (extends Entity, ada fromJson/toJson)
+│   │   │   └── repositories/  # BookingRepositoryImpl
+│   │   ├── domain/
+│   │   │   ├── entities/      # Booking (Plain Dart Object)
+│   │   │   ├── repositories/  # BookingRepository (Abstract class)
+│   │   │   └── usecases/      # CreateBooking, GetBookingHistory
+│   │   └── presentation/
+│   │       ├── bloc/          # BookingBloc, BookingEvent, BookingState
+│   │       ├── pages/         # BookingScreen
+│   │       └── widgets/       # DatePickerWidget, etc.
+│   └── pet_profile/
+├── injection_container.dart # Dependency Injection (GetIt)
+└── main.dart
+```
